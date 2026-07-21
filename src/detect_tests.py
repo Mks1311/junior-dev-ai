@@ -11,27 +11,8 @@ Usage:
 import os
 import sys
 from pathlib import Path
+from constants import IGNORE_DIRS, TEST_DIR_NAMES, TEST_FILE_PATTERNS, TEST_CONFIG_FILES
 
-# Common test file naming conventions across languages
-TEST_FILE_PATTERNS = [
-    "test_*.py", "*_test.py",        # Python (pytest)
-    "*.test.js", "*.spec.js",        # JavaScript
-    "*.test.ts", "*.spec.ts",        # TypeScript
-    "*_test.go",                     # Go
-    "*Test.java", "*Tests.java",     # Java
-]
-
-TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs"}
-
-# Config files that imply a test setup exists, even if no tests written yet
-TEST_CONFIG_FILES = {
-    "pytest.ini", "setup.cfg", "pyproject.toml",   # Python
-    "jest.config.js", "jest.config.ts",            # JS/TS
-    "vitest.config.js", "vitest.config.ts",
-}
-
-# Never search inside these — noise or huge, and not the codebase itself
-IGNORE_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "build"}
 
 
 def has_tests(repo_path: str) -> bool:
